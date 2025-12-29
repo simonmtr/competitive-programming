@@ -1,4 +1,15 @@
 #!/bin/bash
+
+if [ $# -ne 2 ]; then
+    echo "Usage: $0 <rating> <number>"
+    exit 1
+fi
+
+RATING=$1
+NUMBER=$2
+CP="./codeforces/${RATING}/${NUMBER}.cpp"
+
+mkdir -p ./bin
 g++-15 -std=gnu++20 -O2 -Wall "$CP" -o ./bin/"$(basename "$CP" .cpp)".out && ./bin/"$(basename "$CP" .cpp)".out
 
 # cd problems/
